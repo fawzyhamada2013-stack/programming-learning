@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Learn - المنصة التعليمية الشاملة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="screen-welcome" class="screen active">
+        <div class="welcome-container">
+            <h1>Programming Learn</h1>
+            <p class="welcome-subtitle">المنصة الهندسية لتعلم لغات البرمجة وحيازة الاعتمادات المعتمدة</p>
+            <div class="form-group">
+                <label>الاسم الكامل:</label>
+                <input type="text" id="user-name" placeholder="أدخل اسمك الثلاثي لطباعته على الشهادة">
+            </div>
+            <div class="form-group">
+                <label>رقم الهاتف:</label>
+                <input type="tel" id="user-phone" placeholder="01xxxxxxxxx">
+            </div>
+            <button class="btn" onclick="submitWelcome()">دخول المنصة التالي <i class="fas fa-arrow-left"></i></button>
+        </div>
+    </div>
+
+    <div id="screen-dashboard" class="screen">
+        <div class="header">
+            <div>
+                <h2>مرحباً يا باشمهندس <span id="dash-username"></span></h2>
+                <p id="dash-phone" style="color: var(--text-muted); font-size: 0.9rem;"></p>
+            </div>
+            <h1 class="logo-text">Programming Learn</h1>
+        </div>
+
+        <h3 style="margin-bottom: 20px;">اختر مسار اللغة لبدء التحدي:</h3>
+        <div class="grid-4">
+            <div class="lang-card python" onclick="selectLanguage('Python')">
+                <i class="fab fa-python"></i>
+                <h3>Python</h3>
+                <p>11 مستوى منوع ومستقل</p>
+            </div>
+            <div class="lang-card java" onclick="selectLanguage('Java')">
+                <i class="fab fa-java"></i>
+                <h3>Java</h3>
+                <p>11 مستوى منوع ومستقل</p>
+            </div>
+            <div class="lang-card html-card" onclick="selectLanguage('HTML/CSS')">
+                <i class="fab fa-html5"></i>
+                <h3>HTML / CSS</h3>
+                <p>11 مستوى منوع ومستقل</p>
+            </div>
+            <div class="lang-card js" onclick="selectLanguage('JavaScript')">
+                <i class="fab fa-js"></i>
+                <h3>JavaScript</h3>
+                <p>11 مستوى منوع ومستقل</p>
+            </div>
+        </div>
+
+        <div class="cert-hub-section">
+            <h3><i class="fas fa-award" style="color: var(--accent-gold);"></i> مركز الشهادات المعتمد (Certificates Hub)</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">تُمنح الوثائق فورياً عند استيفاء معايير الفحص الأكاديمي الصارم للمستويات المعنية.</p>
+            <div class="cert-hub-grid">
+                <div id="badge-normal" class="cert-badge">
+                    <i class="fas fa-certificate" style="font-size: 2.5rem; color: silver; margin-bottom: 10px;"></i>
+                    <h4>الشهادة الأساسية العامة</h4>
+                    <p id="status-text-normal" class="cert-status-text">حالة القفل: مغلقة (تتطلب إنهاء مستويات أساسية بنجاح)</p>
+                    <button class="btn no-print" style="margin-top:10px; padding:5px; font-size:0.85rem; display:none;" id="btn-view-normal" onclick="viewCert('normal')">استعراض وطباعة الشهادة</button>
+                </div>
+                <div id="badge-pro" class="cert-badge">
+                    <i class="fas fa-medal" style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 10px;"></i>
+                    <h4>شهادة الاحتراف المتقدمة Professional</h4>
+                    <p id="status-text-pro" class="cert-status-text">حالة القفل: مغلقة (تتطلب اجتياز تحدي المستوى الحادي عشر المعقد)</p>
+                    <button class="btn no-print" style="margin-top:10px; background:var(--accent-gold); padding:5px; font-size:0.85rem; display:none;" id="btn-view-pro" onclick="viewCert('pro')">عرض وطباعة الاعتماد الدولي</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-levels" class="screen">
+        <div class="header">
+            <button class="btn" style="width: auto; padding: 8px 20px;" onclick="navigate('dashboard')"><i class="fas fa-arrow-right"></i> العودة للوحة التحكم</button>
+            <h2 id="current-lang-title">اللغة المحددة</h2>
+        </div>
+        <h3>اختر المستوى المستهدف:</h3>
+        <div class="level-grid" id="levels-container">
+            </div>
+    </div>
+
+    <div id="screen-quiz" class="screen">
+        <div class="header">
+            <div>
+                <h2 id="quiz-title-context">مستوى 1</h2>
+                <p id="quiz-errors-counter" style="color: var(--danger); font-weight: bold; margin-top: 5px;"></p>
+            </div>
+            <h3>السؤال <span id="current-q-index">1</span> من <span id="total-q-count">10</span></h3>
+        </div>
+
+        <div class="progress-bar">
+            <div id="quiz-progress" class="progress-fill"></div>
+        </div>
+
+        <div class="quiz-container">
+            <h3 id="question-text" style="margin-bottom: 25px; font-family: 'Courier Prime', monospace; text-align: left; direction: ltr;">Question</h3>
+            <ul class="options-list" id="options-container">
+                </ul>
+
+            <div id="feedback-box" class="feedback-box">
+                <h4 id="feedback-status">حالة الإجابة</h4>
+                <p id="feedback-explanation" style="margin-top: 8px; font-size: 0.95rem; line-height: 1.7; color: #eceff4;"></p>
+            </div>
+
+            <button id="btn-next-question" class="btn" style="margin-top: 25px; display: none;" onclick="nextQuestion()">المتابعة للسؤال التالي <i class="fas fa-arrow-left"></i></button>
+        </div>
+    </div>
+
+    <div id="screen-certificate" class="screen">
+        <div class="header no-print">
+            <button class="btn" style="width: auto; padding: 8px 20px;" onclick="navigate('dashboard')"><i class="fas fa-arrow-right"></i> العودة للوحة التحكم</button>
+            <button class="btn" style="width: auto; padding: 8px 20px; background: var(--accent-gold);" onclick="window.print()"><i class="fas fa-print"></i> طباعة الوثيقة المعتمدة كـ PDF</button>
+        </div>
+
+        <div class="certificate-view" id="certificate-target">
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
